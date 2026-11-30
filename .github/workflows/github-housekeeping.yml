@@ -1,0 +1,30 @@
+name: GitHub Housekeeping
+
+on:
+  schedule:
+    - cron: "43 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Apply deletions (true/false)"
+        required: false
+        default: "false"
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: github-housekeeping-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  housekeeping:
+    uses: EvotecIT/PSPublishModule/.github/workflows/powerforge-github-housekeeping.yml@34edcdbb84469b623bb225cc16835106886da170
+    with:
+      config_path: ./.powerforge/github-housekeeping.json
+      apply: ${{ (github.event_name == 'workflow_dispatch' && inputs.apply == 'true') || (github.event_name != 'workflow_dispatch' && vars.POWERFORGE_GITHUB_HOUSEKEEPING_APPLY == 'true') }}
+      powerforge_ref: 34edcdbb84469b623bb225cc16835106886da170
+      upload_reports: false
+    secrets:
+      github-token: ${{ secrets.GITHUB_TOKEN }}
