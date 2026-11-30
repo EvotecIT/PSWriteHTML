@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/EvotecIT/PSPublishModule/34edcdbb84469b623bb225cc16835106886da170/Schemas/github.housekeeping.schema.json",
+  "Repository": "EvotecIT/PSWriteHTML",
+  "TokenEnvName": "GITHUB_TOKEN",
+  "Artifacts": {
+    "Enabled": true,
+    "IncludeNames": [
+      "*"
+    ],
+    "KeepLatestPerName": 3,
+    "MaxAgeDays": 3,
+    "MaxDelete": 800
+  },
+  "Caches": {
+    "Enabled": true,
+    "KeepLatestPerKey": 3,
+    "MaxAgeDays": 14,
+    "MaxDelete": 200
+  },
+  "Runner": {
+    "Enabled": false
+  }
+}
