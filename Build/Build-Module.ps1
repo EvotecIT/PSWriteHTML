@@ -29,10 +29,29 @@ Build-Module -ModuleName 'PSWriteHTML' {
     }
     New-ConfigurationManifest @Manifest #-Prerelease "Alpha02"
 
-    New-ConfigurationModule -Type RequiredModule -Name 'PSSharedGoods' -Guid Auto -Version Latest -VersionSource PSGallery
+    New-ConfigurationModule -Type ApprovedModule -Name 'PSSharedGoods' -Guid Auto -Version Latest -VersionSource PSGallery
     #New-ConfigurationModule -Type ExternalModule -Name 'Microsoft.PowerShell.Utility', 'Microsoft.PowerShell.Management','Microsoft.PowerShell.Security'
 
-    New-ConfigurationModuleSkip -IgnoreModuleName @(
+    # These callback targets come from the HTML DSL or the optional mail transport.
+    $ExternalCallbacks = @(
+        'Invoke-PSWriteHTMLMailozaurr:Command'
+        'Invoke-PSWriteHTMLMailozaurr:IsParameterEnabled'
+        'Add-ParametersToScriptBlock:ScriptBlockParams.Create'
+        'New-HTMLMap:MapSettings.Invoke'
+        'New-CarouselSlide:SlideContent'
+        'New-DiagramNode:HtmlTextBox'
+        'New-HTMLAccordion:AccordionItem'
+        'New-HTMLCarousel:Slide'
+        'New-HTMLListItem:NestedListItems'
+        'New-HTMLSectionScrollingItem:Content'
+        'New-HTMLSummary:SummaryItems'
+        'New-HTMLSummaryItem:NestedItems'
+        'New-HTMLTab:HtmlData'
+        'New-HTMLWinBox:HTML'
+        'New-HTMLWizardStep:HtmlData'
+        'New-NavFloatWidget:Items'
+    )
+    New-ConfigurationModuleSkip -ApprovedModuleVariable 'PSSharedGoods:RGBColors' -ExternalCommandCallback $ExternalCallbacks -IgnoreModuleName @(
         # this are builtin into PowerShell, so not critical
         'Microsoft.PowerShell.Management'
         'Microsoft.PowerShell.Security'
@@ -91,6 +110,7 @@ Build-Module -ModuleName 'PSWriteHTML' {
         Enable                            = $true
         SignModule                        = $SignModule
         MergeModuleOnBuild                = $true
+        MergeFunctionsFromApprovedModules = $true
         CertificateThumbprint             = '92E95FB58EFFA6A4A75E77A33CDD6BFE6DD30F1A'
         RefreshPSD1Only                   = $env:RefreshPSD1Only -eq 'true'
     }

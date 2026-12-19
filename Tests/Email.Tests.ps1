@@ -50,7 +50,7 @@ Describe 'Email content and transport contracts' {
 
     BeforeEach {
         $script:LegacySendCount = 0
-        function Invoke-PSWriteHTMLLegacyEmail {
+        function Send-Email {
             param($EmailParameters, $Body, $Attachment, [switch] $WhatIf)
             $script:LegacySendCount++
             throw 'The legacy sender must not be invoked by this test.'
@@ -58,7 +58,7 @@ Describe 'Email content and transport contracts' {
     }
 
     It 'returns content and preserves the legacy send when OutputHTML is selected' {
-        Mock Invoke-PSWriteHTMLLegacyEmail {
+        Mock Send-Email {
             $script:LegacySendCount++
             'sent'
         }
@@ -97,7 +97,7 @@ Describe 'Email content and transport contracts' {
         param($Transport, $UseMailozaurr)
 
         Mock Get-Command { $script:TestMailozaurrSenderCommand }
-        Mock Invoke-PSWriteHTMLLegacyEmail {
+        Mock Send-Email {
             [pscustomobject]@{ Attachment = @($Attachment) }
         }
         function Save-HTML {

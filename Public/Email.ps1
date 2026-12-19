@@ -245,7 +245,7 @@ function Email {
     if ($UseMailozaurr) {
         $EmailOutput = Invoke-PSWriteHTMLMailozaurr -EmailParameters $ServerParameters -Body $Body -Attachment $Attachments -AdditionalParameters $MailozaurrParameters -WhatIf:$WhatIf
     } else {
-        $EmailOutput = Invoke-PSWriteHTMLLegacyEmail -EmailParameters $ServerParameters -Body $Body -Attachment $Attachments -WhatIf:$WhatIf
+        $EmailOutput = Send-Email -EmailParameters $ServerParameters -Body $Body -Attachment $Attachments -WhatIf:$WhatIf
     }
     if (-not $Suppress) {
         $EmailOutput
