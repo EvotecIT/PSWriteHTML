@@ -51,7 +51,7 @@ Build-Module -ModuleName 'PSWriteHTML' {
         'New-HTMLWizardStep:HtmlData'
         'New-NavFloatWidget:Items'
     )
-    New-ConfigurationModuleSkip -ApprovedModuleVariable 'PSSharedGoods:RGBColors' -ExternalCommandCallback $ExternalCallbacks -IgnoreModuleName @(
+    New-ConfigurationModuleSkip -ExternalCommandCallback $ExternalCallbacks -IgnoreModuleName @(
         # this are builtin into PowerShell, so not critical
         'Microsoft.PowerShell.Management'
         'Microsoft.PowerShell.Security'
