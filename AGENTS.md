@@ -40,8 +40,7 @@ PowerShell 7 on Windows, Ubuntu and macOS.
 - `Docs/*.md` and `en-US/PSWriteHTML-help.xml` (ignored) come from the
   comment-based help in `Public/`. Edit the help in the function and rebuild.
   Don't edit `Docs/` by hand.
-- `PSWriteHTML.psd1` is refreshed by the build. The build also merges approved
-  helper functions from PSSharedGoods into the released module.
+- `PSWriteHTML.psd1` is refreshed by the build. Keep PSSharedGoods as a required module so its helpers can access module state.
 - `Artefacts/` and `WebsiteArtifacts/` are build output and ignored.
 
 ## Conventions
