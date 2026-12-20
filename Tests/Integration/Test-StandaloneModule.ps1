@@ -1,7 +1,7 @@
 ﻿# Run in a fresh -NoProfile process after Build-Module.ps1.
 [CmdletBinding()]
 param(
-    [string] $ArtefactRoot = "$PSScriptRoot\..\Artefacts"
+    [string] $ArtefactRoot = "$PSScriptRoot\..\..\Artefacts"
 )
 
 $ErrorActionPreference = 'Stop'
