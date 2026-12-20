@@ -32,26 +32,7 @@ Build-Module -ModuleName 'PSWriteHTML' {
     New-ConfigurationModule -Type ApprovedModule -Name 'PSSharedGoods' -Guid Auto -Version Latest -VersionSource PSGallery
     #New-ConfigurationModule -Type ExternalModule -Name 'Microsoft.PowerShell.Utility', 'Microsoft.PowerShell.Management','Microsoft.PowerShell.Security'
 
-    # These callback targets come from the HTML DSL or the optional mail transport.
-    $ExternalCallbacks = @(
-        'Invoke-PSWriteHTMLMailozaurr:Command'
-        'Invoke-PSWriteHTMLMailozaurr:IsParameterEnabled'
-        'Add-ParametersToScriptBlock:ScriptBlockParams.Create'
-        'New-HTMLMap:MapSettings.Invoke'
-        'New-CarouselSlide:SlideContent'
-        'New-DiagramNode:HtmlTextBox'
-        'New-HTMLAccordion:AccordionItem'
-        'New-HTMLCarousel:Slide'
-        'New-HTMLListItem:NestedListItems'
-        'New-HTMLSectionScrollingItem:Content'
-        'New-HTMLSummary:SummaryItems'
-        'New-HTMLSummaryItem:NestedItems'
-        'New-HTMLTab:HtmlData'
-        'New-HTMLWinBox:HTML'
-        'New-HTMLWizardStep:HtmlData'
-        'New-NavFloatWidget:Items'
-    )
-    New-ConfigurationModuleSkip -ExternalCommandCallback $ExternalCallbacks -IgnoreModuleName @(
+    New-ConfigurationModuleSkip -IgnoreModuleName @(
         # this are builtin into PowerShell, so not critical
         'Microsoft.PowerShell.Management'
         'Microsoft.PowerShell.Security'

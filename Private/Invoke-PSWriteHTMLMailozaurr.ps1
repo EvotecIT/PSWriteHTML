@@ -14,13 +14,10 @@ function Invoke-PSWriteHTMLMailozaurr {
 
     $Command = Get-Command -Name 'Mailozaurr\Send-EmailMessage' -ErrorAction SilentlyContinue
     if (-not $Command) {
-        $Candidate = Get-Command -Name 'Send-EmailMessage' -ErrorAction SilentlyContinue
-        if ($Candidate -and ($Candidate.ModuleName -eq 'Mailozaurr' -or $Candidate.Source -eq 'Mailozaurr')) {
-            $Command = $Candidate
+        $Command = Get-Command -Name 'Send-EmailMessage' -Module Mailozaurr -ErrorAction SilentlyContinue
+        if (-not $Command -or ($Command.ModuleName -ne 'Mailozaurr' -and $Command.Source -ne 'Mailozaurr')) {
+            throw "Email -UseMailozaurr requires the Mailozaurr module and its Send-EmailMessage command to be available."
         }
-    }
-    if (-not $Command) {
-        throw "Email -UseMailozaurr requires the Mailozaurr module and its Send-EmailMessage command to be available."
     }
 
     $Parameters = [ordered] @{}
