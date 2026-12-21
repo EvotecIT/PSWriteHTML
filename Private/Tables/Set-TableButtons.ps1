@@ -9,6 +9,7 @@
         [Array] $CustomButtons,
         [string[]] $Buttons,
         [string] $Title,
+        [switch] $ExcelAutoFilter,
         [switch] $HideButtons,
         [switch] $DisablePaging,
         [switch] $ScrollY,
@@ -62,6 +63,7 @@
                                 format = "findExportOptions"
                             }
                         }
+                        if ($ExcelAutoFilter) { $ButtonOutput['autoFilter'] = $true }
                     } elseif ($button -eq 'copyHtml5') {
                         $Script:HTMLSchema.Features.DataTablesButtonsHTML5 = $true
                         $ButtonOutput = [ordered] @{
