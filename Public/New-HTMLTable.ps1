@@ -19,10 +19,13 @@
     An array of objects containing the data to be displayed in the table.
 
     .PARAMETER Title
-    The title of the HTML table.
+    The table title used by export buttons. Excel exports put this title above the column headers when supplied. A custom Excel button can override it with its own Title.
 
     .PARAMETER Buttons
     An array of buttons to be displayed in the table for actions like copying, exporting, and printing.
+
+    .PARAMETER ExcelAutoFilter
+    Enables Excel's filter dropdowns on the exported column headers for the built-in Excel button. For a custom Excel button, use New-TableButtonExcel -AutoFilter.
 
     .PARAMETER PagingStyle
     The style of pagination to be used in the table.
@@ -392,7 +395,8 @@
         [string] $PrettifyObjectDateTimeFormat,
         [int] $FlattenDepth,
         [object] $Width,
-        [switch] $ResponsiveDetailsModal
+        [switch] $ResponsiveDetailsModal,
+        [switch] $ExcelAutoFilter
     )
     if (-not $Script:HTMLSchema.Features) {
         Write-Warning 'New-HTMLTable - Creation of HTML aborted. Most likely New-HTML is missing.'
@@ -983,7 +987,7 @@
         }
     }
 
-    Set-TableButtons -Options $Options -CustomButtons $CustomButtons -Buttons $Buttons -Title $Title -HideButtons:$HideButtons -DisablePaging:$DisablePaging -ScrollY:([bool]$ScrollY) -ToggleViewDefaultViewMode $ToggleViewDefaultViewMode
+    Set-TableButtons -Options $Options -CustomButtons $CustomButtons -Buttons $Buttons -Title $Title -ExcelAutoFilter:$ExcelAutoFilter -HideButtons:$HideButtons -DisablePaging:$DisablePaging -ScrollY:([bool]$ScrollY) -ToggleViewDefaultViewMode $ToggleViewDefaultViewMode
     if ($ScrollX) {
         $Options.'scrollX' = $true
         # We don't disable responsive table if toggleView is requested

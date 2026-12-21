@@ -10,7 +10,10 @@ function Out-HtmlView {
     Data you want to display
 
     .PARAMETER Title
-    Title of HTML Window
+    Sets the HTML page title and, when supplied, adds a title above the column headers in the Excel export.
+
+    .PARAMETER ExcelAutoFilter
+    Enables Excel's filter dropdowns on the exported column headers.
 
     .PARAMETER DefaultSortColumn
     Sort by Column Name
@@ -32,7 +35,7 @@ function Out-HtmlView {
         [Parameter(Mandatory = $false, Position = 2)][ScriptBlock] $PostContent,
         [alias('ArrayOfObjects', 'Object', 'DataTable')][Parameter(ValueFromPipeline = $true, Mandatory = $false)] $Table,
         [string] $FilePath,
-        [string] $Title = 'Out-HTMLView',
+        [string] $Title,
         [switch] $PassThru,
         [string[]][ValidateSet('copyHtml5', 'excelHtml5', 'csvHtml5', 'pdfHtml5', 'pageLength', 'print', 'searchPanes', 'searchBuilder')] $Buttons = @('copyHtml5', 'excelHtml5', 'csvHtml5', 'pdfHtml5', 'pageLength', 'searchBuilder'),
         [string[]][ValidateSet('numbers', 'simple', 'simple_numbers', 'full', 'full_numbers', 'first_last_numbers')] $PagingStyle = 'full_numbers',
@@ -113,7 +116,8 @@ function Out-HtmlView {
         [switch] $FlattenObject,
         [switch] $PrettifyObject,
         [string] $PrettifyObjectSeparator = ", ",
-        [string] $PrettifyObjectDateTimeFormat
+        [string] $PrettifyObjectDateTimeFormat,
+        [switch] $ExcelAutoFilter
     )
     Begin {
         $DataTable = [System.Collections.Generic.List[Object]]::new()
@@ -131,11 +135,13 @@ function Out-HtmlView {
     End {
         if ($null -ne $DataTable) {
             # HTML generation part
-            New-HTML -FilePath $FilePath -Online:($Online.IsPresent) -TitleText $Title -ShowHTML:(-not $PreventShowHTML) {
+            $PageTitle = if ($PSBoundParameters.ContainsKey('Title')) { $Title } else { 'Out-HTMLView' }
+            New-HTML -FilePath $FilePath -Online:($Online.IsPresent) -TitleText $PageTitle -ShowHTML:(-not $PreventShowHTML) {
                 $newHTMLTableSplat = @{
                     DataTable                    = $DataTable
                     HideFooter                   = $HideFooter
                     Buttons                      = $Buttons
+                    ExcelAutoFilter              = $ExcelAutoFilter
                     PagingStyle                  = $PagingStyle
                     PagingOptions                = $PagingOptions
                     DisablePaging                = $DisablePaging

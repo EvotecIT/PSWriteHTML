@@ -12,6 +12,10 @@
     for ($Index = 0; $Index -lt $Options.buttons.Count; $Index++) {
         $Button = $Options.buttons[$Index]
         if ($Button.extend -notin 'excelHtml5', 'csvHtml5', 'copyHtml5', 'pdfHtml5', 'print') { continue }
+        if ($Button.extend -eq 'excelHtml5' -and [string]::IsNullOrWhiteSpace($Button.title)) {
+            # DataTables uses the page title when the Excel title setting is omitted.
+            $Button['title'] = $null
+        }
         # Excel's old numeric conversion is replaced by the shared export policy.
         if ($Button.exportOptions -and $Button.exportOptions.format -eq 'findExportOptions') { $Button.exportOptions.Remove('format') }
         $Json = ConvertTo-HTMLScriptJson -InputObject $Button -Depth 8 -Compress
